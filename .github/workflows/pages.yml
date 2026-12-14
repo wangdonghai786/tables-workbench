@@ -1,4 +1,3 @@
-# deploy tables workbench
 name: Deploy 表格小助理 工作台版
 
 on:
@@ -6,6 +5,7 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/pages.yml'
+      - 'index.html'
   workflow_dispatch:
 
 permissions:
@@ -24,19 +24,15 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Download single-file app
-        env:
-          SRC_HTML: https://aka.doubaocdn.com/s/ofaZkMOtTd
+      - name: Prepare site
         run: |
           mkdir -p site
-          curl -L --fail --retry 3 "$SRC_HTML" -o site/index.html
+          cp index.html site/index.html
           touch site/.nojekyll
           wc -c site/index.html
 
       - name: Configure Pages
         uses: actions/configure-pages@v5
-        with:
-          enablement: true
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
